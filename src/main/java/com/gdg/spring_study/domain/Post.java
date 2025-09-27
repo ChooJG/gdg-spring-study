@@ -39,4 +39,9 @@ public class Post {
 	public void prePersist() {
 		this.createdDate = LocalDateTime.now();
 	}
+
+	public void update(String title, String content) {
+		this.title = title;
+		this.content = content;
+	}
 }

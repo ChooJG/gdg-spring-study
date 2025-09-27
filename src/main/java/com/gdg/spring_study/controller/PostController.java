@@ -1,7 +1,10 @@
 package com.gdg.spring_study.controller;
 
+import java.util.List;
+
 import com.gdg.spring_study.dto.PostRequestDto;
 import com.gdg.spring_study.dto.PostResponseDto;
+import com.gdg.spring_study.dto.PostUpdateRequestDto;
 import com.gdg.spring_study.service.PostService;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,5 +24,20 @@ public class PostController {
 	@GetMapping("/posts/{id}")
 	public PostResponseDto getPostById(@PathVariable Long id) {
 		return postService.getPostById(id);
+	}
+
+	@GetMapping("/posts")
+	public List<PostResponseDto> getAllPosts() {
+		return postService.getAllPosts();
+	}
+
+	@PutMapping("/posts/{id}")
+	public PostResponseDto updatePost(@PathVariable Long id, @RequestBody PostUpdateRequestDto requestDto) {
+		return postService.updatePost(id, requestDto);
+	}
+
+	@DeleteMapping("/posts/{id}")
+	public void deletePost(@PathVariable Long id) {
+		postService.deletePost(id);
 	}
 }

@@ -1,8 +1,12 @@
 package com.gdg.spring_study.service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import com.gdg.spring_study.domain.Post;
 import com.gdg.spring_study.dto.PostRequestDto;
 import com.gdg.spring_study.dto.PostResponseDto;
+import com.gdg.spring_study.dto.PostUpdateRequestDto;
 import com.gdg.spring_study.repository.PostRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,5 +52,29 @@ public class PostService {
 			post.getAuthor(),
 			post.getCreatedDate()
 		);
+	}
+
+	@Transactional(readOnly = true)
+	public List<PostResponseDto> getAllPosts() {
+		return postRepository.findAll().stream()
+			.map(PostResponseDto::new) // .map(post -> new PostResponseDto(post)) 와 동일
+			.collect(Collectors.toList());
+	}
+
+	@Transactional
+	public PostResponseDto updatePost(Long id, PostUpdateRequestDto requestDto) {
+		Post post = postRepository.findById(id)
+			.orElseThrow(() -> new IllegalArgumentException("ID에 해당하는 게시글을 찾을 수 없습니다: " + id));
+
+		post.update(requestDto.title(), requestDto.content());
+
+		return new PostResponseDto(post);
+	}
+
+	@Transactional
+	public void deletePost(Long id) {
+		Post post = postRepository.findById(id)
+			.orElseThrow(() -> new IllegalArgumentException("ID에 해당하는 게시글을 찾을 수 없습니다: " + id));
+		postRepository.delete(post);
 	}
 }
