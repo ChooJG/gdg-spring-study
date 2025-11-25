@@ -8,6 +8,7 @@ import com.gdg.spring_study.dto.PostUpdateRequestDto;
 import com.gdg.spring_study.service.PostService;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -17,7 +18,7 @@ public class PostController {
 	private final PostService postService;
 
 	@PostMapping("/posts")
-	public PostResponseDto createPost(@RequestBody PostRequestDto requestDto) {
+	public PostResponseDto createPost(@RequestBody @Valid PostRequestDto requestDto) {
 		return postService.createPost(requestDto);
 	}
 

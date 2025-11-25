@@ -29,6 +29,7 @@ public class PostService {
 		);
 
 		Post savedPost = postRepository.save(post);
+
 		// 서비스 계층에서 직접 엔티티를 DTO로 변환한다.
 		return new PostResponseDto(
 			savedPost.getId(),
